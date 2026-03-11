@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feeding Howard County Foundation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Dancing+Script:wght@600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sage: #7aab84;
+      --sage-light: #a8c9ae;
+      --sage-pale: #e8f3ea;
+      --sage-dark: #4e7a5a;
+      --cream: #faf8f4;
+      --warm-white: #fff9f2;
+      --charcoal: #1e2321;
+      --mid: #4a5450;
+      --accent: #c9e3cc;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 48px;
+      background: rgba(250,248,244,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(122,171,132,0.2);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav-logo-circle {
+      width: 40px; height: 40px;
+      background: var(--sage);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-circle svg { width: 24px; height: 24px; }
+    .nav-logo-text {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600; font-size: 14px;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .nav-logo-text span { display: block; font-weight: 300; font-size: 11px; color: var(--mid); letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--mid);
+      font-size: 14px; font-weight: 500; letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sage-dark); }
+    .nav-cta {
+      background: var(--sage); color: white;
+      border: none; padding: 10px 24px;
+      border-radius: 100px; font-size: 14px; font-weight: 500;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-circle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--sage-pale);
+      z-index: 0;
+    }
+    .hero-bg-circle.c1 { width: 600px; height: 600px; top: -100px; right: -150px; opacity: 0.7; }
+    .hero-bg-circle.c2 { width: 300px; height: 300px; bottom: 50px; left: -80px; opacity: 0.4; }
+
+    /* Floral SVG decorations */
+    .floral-tl, .floral-br {
+      position: absolute; z-index: 0; opacity: 0.18;
+    }
+    .floral-tl { top: 60px; left: 20px; width: 180px; }
+    .floral-br { bottom: 40px; right: 20px; width: 200px; transform: rotate(180deg); }
+
+    .hero-content {
+      position: relative; z-index: 1;
+      max-width: 650px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sage-pale); color: var(--sage-dark);
+      border: 1px solid var(--sage-light);
+      border-radius: 100px; padding: 6px 16px;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 28px;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--sage);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(52px, 7vw, 88px);
+      line-height: 1.0;
+      color: var(--charcoal);
+      margin-bottom: 8px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--sage-dark);
+    }
+    .hero-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(36px, 5vw, 58px);
+      color: var(--sage);
+      line-height: 1.1;
+      margin-bottom: 28px;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero p {
+      font-size: 18px; line-height: 1.7;
+      color: var(--mid); max-width: 480px;
+      margin-bottom: 40px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-buttons {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+    .btn-primary {
+      background: var(--sage); color: white;
+      padding: 16px 36px; border-radius: 100px;
+      text-decoration: none; font-weight: 500; font-size: 15px;
+      transition: all 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(78,122,90,0.3); }
+    .btn-outline {
+      border: 2px solid var(--sage); color: var(--sage-dark);
+      padding: 14px 36px; border-radius: 100px;
+      text-decoration: none; font-weight: 500; font-size: 15px;
+      transition: all 0.2s; display: inline-block;
+    }
+    .btn-outline:hover { background: var(--sage-pale); transform: translateY(-2px); }
+
+    /* Hero right side logo */
+    .hero-logo-side {
+      position: absolute; right: 80px; top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      animation: fadeIn 1s 0.5s ease both;
+    }
+    .hero-logo-side img {
+      width: 320px; opacity: 0.92;
+      filter: drop-shadow(0 20px 60px rgba(122,171,132,0.25));
+    }
+
+    /* ── STATS BAND ── */
+    .stats-band {
+      background: var(--sage);
+      padding: 48px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 0 24px;
+      border-right: 1px solid rgba(255,255,255,0.25);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px; color: white; line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 13px; color: rgba(255,255,255,0.8);
+      letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;
+    }
+
+    /* ── MISSION ── */
+    .mission {
+      padding: 100px 48px;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .mission-visual {
+      position: relative;
+    }
+    .mission-img-wrap {
+      background: var(--sage-pale);
+      border-radius: 32px;
+      padding: 48px;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 420px;
+      position: relative; overflow: hidden;
+    }
+    .mission-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 70%, rgba(122,171,132,0.2) 0%, transparent 70%);
+    }
+    .mission-img-wrap img {
+      width: 280px; position: relative; z-index: 1;
+      filter: drop-shadow(0 16px 48px rgba(78,122,90,0.2));
+    }
+    .mission-badge {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: white;
+      border: 2px solid var(--sage-pale);
+      border-radius: 20px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    .mission-badge p { font-size: 13px; color: var(--mid); margin-bottom: 4px; }
+    .mission-badge strong { font-size: 22px; color: var(--sage-dark); font-family: 'Playfair Display', serif; }
+
+    .mission-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px; line-height: 1.1;
+      margin-bottom: 24px;
+    }
+    .mission-text h2 em { font-style: italic; color: var(--sage-dark); }
+    .mission-text p {
+      font-size: 17px; line-height: 1.8;
+      color: var(--mid); margin-bottom: 20px;
+    }
+    .mission-text .tag-row {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px;
+    }
+    .tag {
+      background: var(--sage-pale); color: var(--sage-dark);
+      padding: 8px 18px; border-radius: 100px;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+    }
+
+    /* ── WHAT WE DO ── */
+    .services {
+      background: var(--warm-white);
+      padding: 100px 48px;
+    }
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-eyebrow {
+      font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--sage);
+      margin-bottom: 16px; display: block;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px; color: var(--charcoal); line-height: 1.1;
+    }
+    .section-header h2 em { font-style: italic; color: var(--sage-dark); }
+    .section-header p {
+      font-size: 17px; color: var(--mid); margin-top: 16px;
+      max-width: 540px; margin-left: auto; margin-right: auto; line-height: 1.7;
+    }
+
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 40px 32px;
+      border: 1px solid rgba(122,171,132,0.15);
+      transition: all 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px; background: var(--sage);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.08); }
+    .card:hover::after { transform: scaleX(1); }
+    .card-icon {
+      width: 56px; height: 56px;
+      background: var(--sage-pale);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      font-size: 26px;
+    }
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; margin-bottom: 12px; color: var(--charcoal);
+    }
+    .card p { font-size: 15px; color: var(--mid); line-height: 1.7; }
+
+    /* ── GET INVOLVED ── */
+    .involve {
+      padding: 100px 48px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .involve-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 32px; margin-top: 64px;
+    }
+    .involve-card {
+      border-radius: 28px; padding: 48px 40px;
+      position: relative; overflow: hidden;
+    }
+    .involve-card.donate { background: var(--sage); }
+    .involve-card.volunteer { background: var(--charcoal); }
+    .involve-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px; color: white; margin-bottom: 16px; line-height: 1.1;
+    }
+    .involve-card p { font-size: 16px; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 32px; }
+    .involve-card .btn-white {
+      background: white; color: var(--charcoal);
+      padding: 14px 32px; border-radius: 100px;
+      text-decoration: none; font-weight: 600; font-size: 14px;
+      display: inline-block; transition: all 0.2s;
+    }
+    .involve-card .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    .involve-card-deco {
+      position: absolute; right: -40px; bottom: -40px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+    .involve-card-deco2 {
+      position: absolute; right: 40px; bottom: 20px;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* ── CONNECT ── */
+    .connect {
+      background: var(--sage-pale);
+      padding: 80px 48px;
+      text-align: center;
+    }
+    .connect h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px; margin-bottom: 16px;
+    }
+    .connect h2 em { font-style: italic; color: var(--sage-dark); }
+    .connect p { font-size: 17px; color: var(--mid); margin-bottom: 40px; }
+    .connect-links {
+      display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
+    }
+    .connect-link {
+      display: flex; align-items: center; gap: 10px;
+      background: white; border-radius: 100px;
+      padding: 14px 28px; text-decoration: none;
+      color: var(--charcoal); font-size: 15px; font-weight: 500;
+      border: 1px solid rgba(122,171,132,0.3);
+      transition: all 0.2s;
+    }
+    .connect-link:hover { background: var(--sage); color: white; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(78,122,90,0.25); }
+    .connect-link svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      padding: 60px 48px 32px;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 48px; flex-wrap: wrap; gap: 32px;
+    }
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px; color: white; margin-bottom: 8px;
+    }
+    .footer-brand p { font-size: 14px; max-width: 280px; line-height: 1.6; }
+    .footer-links h4 { color: white; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+    .footer-links ul { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--sage-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 28px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 13px;
+    }
+    .footer-bottom a { color: var(--sage-light); text-decoration: none; }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-logo-side { display: none; }
+      .stats-band { grid-template-columns: 1fr; gap: 32px; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 32px; }
+      .stat-item:last-child { border-bottom: none; }
+      .mission, .involve-grid { grid-template-columns: 1fr; gap: 40px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .mission, .services, .involve { padding: 60px 24px; }
+      .connect { padding: 60px 24px; }
+      footer { padding: 48px 24px 24px; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-logo-circle">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" fill="none" stroke="white" stroke-width="1.5"/>
+          <path d="M20 8 C14 12, 8 18, 12 24 C16 30, 24 30, 28 24 C32 18, 26 12, 20 8Z" fill="white" opacity="0.85"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        Feeding Howard County
+        <span>Foundation Incorporated</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#services">What We Do</a></li>
+      <li><a href="#involve">Get Involved</a></li>
+      <li><a href="#connect">Connect</a></li>
+    </ul>
+    <a href="#involve" class="nav-cta">Donate Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+
+    <!-- Floral SVG top left -->
+    <svg class="floral-tl" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#4e7a5a" stroke-width="1.2" fill="none">
+        <ellipse cx="80" cy="60" rx="28" ry="48" transform="rotate(-30 80 60)"/>
+        <ellipse cx="120" cy="70" rx="22" ry="40" transform="rotate(15 120 70)"/>
+        <ellipse cx="55" cy="100" rx="18" ry="36" transform="rotate(-60 55 100)"/>
+        <path d="M100 130 Q90 160 85 195"/>
+        <path d="M95 155 Q80 160 65 165"/>
+        <path d="M90 170 Q102 175 112 178"/>
+        <circle cx="80" cy="68" r="12"/>
+        <circle cx="115" cy="72" r="9"/>
+        <circle cx="58" cy="88" r="8"/>
+      </g>
+    </svg>
+
+    <!-- Floral bottom right -->
+    <svg class="floral-br" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#4e7a5a" stroke-width="1.2" fill="none">
+        <ellipse cx="80" cy="60" rx="28" ry="48" transform="rotate(-30 80 60)"/>
+        <ellipse cx="120" cy="70" rx="22" ry="40" transform="rotate(15 120 70)"/>
+        <ellipse cx="55" cy="100" rx="18" ry="36" transform="rotate(-60 55 100)"/>
+        <path d="M100 130 Q90 160 85 195"/>
+        <path d="M95 155 Q80 160 65 165"/>
+        <path d="M90 170 Q102 175 112 178"/>
+        <circle cx="80" cy="68" r="12"/>
+        <circle cx="115" cy="72" r="9"/>
+        <circle cx="58" cy="88" r="8"/>
+      </g>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Howard County, Maryland</div>
+      <h1>Nourishing <em>our</em></h1>
+      <div class="hero-script">Community</div>
+      <p>Feeding Howard County Foundation is a charitable organization dedicated to reducing hunger and building stronger community connections across all of HOCO.</p>
+      <div class="hero-buttons">
+        <a href="#involve" class="btn-primary">Get Involved</a>
+        <a href="#mission" class="btn-outline">Our Mission</a>
+      </div>
+    </div>
+
+    <div class="hero-logo-side">
+      <!-- Inline SVG logo recreation -->
+      <svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Circular arc text placeholder ring -->
+        <circle cx="160" cy="145" r="112" stroke="#e8f3ea" stroke-width="2"/>
+        <!-- Four hands circle icon -->
+        <circle cx="160" cy="145" r="90" fill="#7aab84" opacity="0.15"/>
+        <circle cx="160" cy="145" r="90" fill="none" stroke="#7aab84" stroke-width="3"/>
+        <!-- Simplified hand shapes -->
+        <g fill="#7aab84" opacity="0.9">
+          <!-- Top hand -->
+          <ellipse cx="160" cy="90" rx="18" ry="28" rx="18" ry="28"/>
+          <!-- Right hand -->
+          <ellipse cx="215" cy="145" rx="28" ry="18"/>
+          <!-- Bottom hand -->
+          <ellipse cx="160" cy="200" rx="18" ry="28"/>
+          <!-- Left hand -->
+          <ellipse cx="105" cy="145" rx="28" ry="18"/>
+        </g>
+        <!-- Center white star -->
+        <polygon points="160,118 168,138 190,138 173,151 180,172 160,159 140,172 147,151 130,138 152,138" fill="white" opacity="0.9"/>
+        <!-- Curved text -->
+        <path id="arcTop" d="M 70,145 A 90,90 0 0,1 250,145" fill="none"/>
+        <text font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#1e2321" letter-spacing="3">
+          <textPath href="#arcTop" startOffset="8%">FOR A HEALTHIER FUTURE</textPath>
+        </text>
+        <!-- Bottom text -->
+        <text x="160" y="265" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="18" font-weight="700" fill="#1e2321">FEEDING HOWARD</text>
+        <text x="160" y="288" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="18" font-weight="700" fill="#1e2321">COUNTY</text>
+        <text x="160" y="308" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#4a5450" letter-spacing="3">FOUNDATION INCORPORATED</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="stat-item reveal">
+      <div class="stat-number">HOCO</div>
+      <div class="stat-label">Howard County Based</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">501(c)</div>
+      <div class="stat-label">Charitable Foundation</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Community Connections</div>
+    </div>
+  </div>
+
+  <!-- MISSION -->
+  <section class="mission" id="mission">
+    <div class="mission-visual reveal">
+      <div class="mission-img-wrap">
+        <svg width="260" height="260" viewBox="0 0 260 260" fill="none">
+          <circle cx="130" cy="130" r="110" fill="#7aab84" opacity="0.12"/>
+          <circle cx="130" cy="130" r="110" stroke="#7aab84" stroke-width="3" fill="none"/>
+          <!-- Four hands -->
+          <g fill="#7aab84">
+            <ellipse cx="130" cy="62" rx="20" ry="32"/>
+            <ellipse cx="198" cy="130" rx="32" ry="20"/>
+            <ellipse cx="130" cy="198" rx="20" ry="32"/>
+            <ellipse cx="62" cy="130" rx="32" ry="20"/>
+          </g>
+          <!-- Finger details -->
+          <g fill="#5a8f66">
+            <ellipse cx="122" cy="42" rx="4" ry="8"/>
+            <ellipse cx="130" cy="40" rx="4" ry="9"/>
+            <ellipse cx="138" cy="42" rx="4" ry="8"/>
+            <ellipse cx="218" cy="122" rx="8" ry="4"/>
+            <ellipse cx="220" cy="130" rx="9" ry="4"/>
+            <ellipse cx="218" cy="138" rx="8" ry="4"/>
+            <ellipse cx="122" cy="218" rx="4" ry="8"/>
+            <ellipse cx="130" cy="220" rx="4" ry="9"/>
+            <ellipse cx="138" cy="218" rx="4" ry="8"/>
+            <ellipse cx="42" cy="122" rx="8" ry="4"/>
+            <ellipse cx="40" cy="130" rx="9" ry="4"/>
+            <ellipse cx="42" cy="138" rx="8" ry="4"/>
+          </g>
+          <!-- White center star -->
+          <polygon points="130,98 141,120 166,120 146,136 154,158 130,143 106,158 114,136 94,120 119,120" fill="white"/>
+        </svg>
+      </div>
+      <div class="mission-badge">
+        <p>Our Focus</p>
+        <strong>Food &amp; Community</strong>
+      </div>
+    </div>
+    <div class="mission-text reveal">
+      <h2>Building a <em>healthier</em> Howard County</h2>
+      <p>Feeding Howard County is a Charitable Organization based right here in Howard County, Maryland. We believe that no one in our community should go to bed hungry.</p>
+      <p>Our mission is to provide food and reduce hunger throughout Howard County. We aim to build and improve community connection across all of HOCO — because when neighbors help neighbors, everyone thrives.</p>
+      <div class="tag-row">
+        <span class="tag">🥗 Food Donation</span>
+        <span class="tag">🤝 Community Service</span>
+        <span class="tag">💚 Howard County</span>
+        <span class="tag">🌱 Healthier Future</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="services" id="services">
+    <div class="services-inner">
+      <div class="section-header reveal">
+        <span class="section-eyebrow">What We Do</span>
+        <h2>How we serve our <em>community</em></h2>
+        <p>From food drives to hands-on volunteering, we're building the foundation for a stronger, healthier Howard County.</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card reveal">
+          <div class="card-icon">🍱</div>
+          <h3>Food Donations</h3>
+          <p>We collect, sort, and distribute nutritious food to families and individuals in need across Howard County, ensuring no one goes without a meal.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">🌍</div>
+          <h3>Community Service</h3>
+          <p>Beyond food, we foster meaningful community connection — organizing events and initiatives that bring HOCO residents together.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon">💪</div>
+          <h3>Volunteer Programs</h3>
+          <p>We empower community members to give back through structured volunteer opportunities that create real, lasting impact in Howard County.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GET INVOLVED -->
+  <section class="involve" id="involve">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Take Action</span>
+      <h2>Be part of the <em>change</em></h2>
+      <p>Every donation and every volunteer hour makes a direct difference in the lives of Howard County residents.</p>
+    </div>
+    <div class="involve-grid">
+      <div class="involve-card donate reveal">
+        <div class="involve-card-deco"></div>
+        <div class="involve-card-deco2"></div>
+        <h3>Make a Donation</h3>
+        <p>Your generosity helps us purchase and distribute food to families across Howard County. Every dollar goes directly toward fighting hunger in our community.</p>
+        <a href="https://feedinghowardcounty.org" target="_blank" class="btn-white">Donate Today</a>
+      </div>
+      <div class="involve-card volunteer reveal">
+        <div class="involve-card-deco"></div>
+        <div class="involve-card-deco2"></div>
+        <h3>Volunteer With Us</h3>
+        <p>Join our growing team of community volunteers. Help sort food, run drives, and connect with neighbors who need support. No experience necessary — just heart.</p>
+        <a href="https://feedinghowardcounty.org" target="_blank" class="btn-white">Sign Up</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONNECT -->
+  <section class="connect" id="connect">
+    <h2>Stay <em>connected</em></h2>
+    <p>Follow us on social media and visit our website to stay up to date on events, food drives, and ways to help.</p>
+    <div class="connect-links">
+      <a href="https://instagram.com/feeding_howard_county" target="_blank" class="connect-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        @feeding_howard_county
+      </a>
+      <a href="https://feedinghowardcounty.org" target="_blank" class="connect-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        feedinghowardcounty.org
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Feeding Howard County</h3>
+        <p>Foundation Incorporated — For a Healthier Future. Serving Howard County, Maryland.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#mission">Our Mission</a></li>
+          <li><a href="#services">What We Do</a></li>
+          <li><a href="#involve">Donate</a></li>
+          <li><a href="#involve">Volunteer</a></li>
+          <li><a href="#connect">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/feeding_howard_county" target="_blank">Instagram</a></li>
+          <li><a href="https://feedinghowardcounty.org" target="_blank">feedinghowardcounty.org</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Feeding Howard County Foundation Incorporated. All rights reserved.</span>
+      <a href="https://feedinghowardcounty.org" target="_blank">feedinghowardcounty.org</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+</body>
+</html>
